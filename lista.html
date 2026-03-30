@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Lista</title>
+</head>
+<body>
+
+<!-- Glavni kontejner za sadržaj stranice -->
+<div class="container">
+    <h1><i>Moja lista knjiga</i></h1>
+
+    <!-- nav -->
+    <ul class="nav">
+        <li><a href="index.html"><i class="fa fa-home" aria-hidden="true"></i></a></li>
+        <li><a href="kviz.html">Kviz</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="trend.html">Trend</a></li>
+        <li><a href="lista.html">Moja lista</a></li>
+    </ul>
+<!-- aplikacija -->
+    <div class="todo-app">
+        <h2>
+            Knjige za pročitati
+            <!-- Slika pored naslova -->
+            <img src="../images/lista/knjige.png" alt="Ikonica knjiga">
+        </h2>
+        
+        <!-- unos i dodavanje -->
+        <div class="row">
+            <input type="text" id="input-box" placeholder="Upiši sam">
+            <button onclick="addTask()">Dodaj</button>
+        </div>
+
+        <!-- Lista gde će se prikazivati dodate knjige -->
+        <ul id="list-container">
+        </ul>
+    </div>
+    <div class="jar-container">
+        <div class="jar">
+            <div class="jar-fill" id="jar-fill"></div>
+        </div>
+        <p id="jar-label">broj knjiga 0</p>
+    </div>
+
+</div>
+<script src="treci.js"></script>
+</body>
+</html>

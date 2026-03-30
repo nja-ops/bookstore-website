@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- Font Awesome za ikonice -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <title>Knjige u trendu</title>
+
+  <style>
+    /* Resetovanje i osnovni stil za telo i naslove */
+    body, h1, h2 {
+      font-family: 'Poppins', sans-serif;
+      background-color:#A7BEAE;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #7e4f3a;
+      font-weight: 400;
+      font-style: italic;
+      margin-top: 40px;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      color: #7e4f3a;
+    }
+
+    /* Glavni kontejner za dve kolone */
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 40px auto;
+      gap: 40px;
+      padding: 0 20px;
+    }
+
+    /* Leva kolona – slideshow */
+    .left-column {
+      flex: 1;
+      max-width: 600px;
+      background: linear-gradient(315deg,#E7E8D1 0%, #A7BEAE 74%);
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .slideshow-container {
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .book-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .book-author {
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    /* Desna kolona – forma i komentari */
+    .right-column {
+      flex: 1;
+      max-width: 600px;
+      background: linear-gradient(315deg,#E7E8D1 0%, #A7BEAE 74%);
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      color: #301c2397;
+    }
+
+    /* Stilovi za formu */
+    form {
+      margin-bottom: 30px;
+    }
+
+    form input, form select, form textarea, form button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    form button {
+      background-color: #B85042;
+      color: rgb(255, 255, 255);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    form button:hover {
+      background-color: #7e4f3a;
+    }
+
+    /* Ocene sa zvezdicama */
+    .rating {
+      direction: rtl;
+      unicode-bidi: bidi-override;
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin: 10px 0;
+    }
+
+    .rating input {
+      display: none;
+    }
+
+    .rating label {
+      font-size: 30px;
+      color: rgba(255, 255, 255, 0.199);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .rating input:checked ~ label,
+    .rating label:hover,
+    .rating label:hover ~ label {
+      color: #7e4f3a;
+    }
+
+    /* Sekcija za komentare */
+    #comments-section {
+      max-width: 100%;
+      background: linear-gradient(315deg,#E7E8D1 0%, #A7BEAE 74%);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    #comments-section h2 {
+      margin-top: 0;
+      text-align: left;
+    }
+
+    #comments {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .comment {
+      border-top: 1px solid #ffffff;
+      padding: 10px 0;
+      text-align: left;
+    }
+
+    .comment:first-child {
+      border-top: none;
+    }
+
+    .comment .stars {
+      color: #7e4f3a;
+      font-size: 18px;
+    }
+
+    /* Navigacioni meni */
+    .mv {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      margin-top: 5px;
+    }
+
+    .mv li {
+      padding-top: 30px;
+      list-style: none;
+      margin: 0 5px;
+      padding-right: 20px;
+    }
+
+    .mv li a {
+      color: #7e4f3a;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .mv li:hover a {
+      color: #a6806f;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        max-width: 90%;
+      }
+
+      .left-column, .right-column {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Naslov -->
+  <h1>Knjizevnost</h1>
+
+  <!-- Navigacioni meni -->
+  <ul class="mv">
+    <li><a href="index.html"><i class="fa fa-home" aria-hidden="true"></i></a></li>
+    <li><a href="kviz.html">Kviz</a></li>
+    <li><a href="kids.html">Kids</a></li>
+    <li><a href="trend.html">Trend</a></li>
+    <li><a href="lista.html">Moja lista</a></li>
+  </ul>
+
+  <!-- Glavni sadržaj u dve kolone -->
+  <div class="container">
+    <!-- Leva kolona: Slideshow knjiga -->
+    <div class="left-column">
+      <div class="slideshow-container" id="slideshow">
+        <div class="slide active">
+          <img src="../images/knjige/ALHEMICAR.jpg" alt="Alhemičar">
+          <div class="book-title">Alhemičar</div>
+          <div class="book-author">Paulo Koeljo</div>
+          <p>„Mudra i inspirativna priča o hodočašću koje bi trebalo da bude kruna svakog života.“ – M. Skot Pek</p>
+        </div>
+        <div class="slide">
+          <img src="../images/knjige/MAJSTOR.jpg" alt="Majtor i margarita">
+          <div class="book-title">Majstor i margarita</div>
+          <div class="book-author">Mihail Bulgakov</div>
+          <p>Zbog cenzure i aluzija na Staljinovu diktaturu je ovo vrhunsko delo Mihaila Bulgakova u celosti objavljeno bezmalo tri decenije posle piščeve smrti.</p>
+        </div>
+        <div class="slide">
+          <img src="../images/knjige/maca.png" alt="Maca na recept">
+          <div class="book-title">Maca na recept</div>
+          <div class="book-author">Šo Išida</div>
+          <p>„Knjiga koja dira pravo u srce i budi magiju čak i u najtežim trenucima.“ – libriblog.com</p>
+        </div>
+        <div class="slide">
+          <img src="../images/knjige/kafka.jpg" alt="Proces">
+          <div class="book-title">Proces</div>
+          <div class="book-author">Franc Kafka</div>
+          <p>Kafka je sve do danas ostao jedinstvena pojava u svetskoj književnosti, a decenije koje su protekle od nastanka njegovih dela nimalo nisu umanjile njihovu modernost i aktuelnost.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desna kolona: Forma i komentari -->
+    <div class="right-column">
+      <form id="opinionForm">
+        <h2>📝 Vaše mišljenje </h2>
+
+        <label for="name">Ime:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="book">Izeberite željenu knjigu:</label>
+        <select id="book" name="book" required>
+          <option value="">♡♡♡♡♡♡♡</option>
+          <option value="Alhemičar">Alhemičar</option>
+          <option value="Majstor i margarita">Majstor i margarita</option>
+          <option value="Maca na recept">Maca na recept</option>
+          <option value="Proces">Proces</option>
+        </select>
+
+        <label>Ocenite knjigu:</label>
+        <div class="rating">
+          <input type="radio" name="stars" id="star5" value="5"><label for="star5">★</label>
+          <input type="radio" name="stars" id="star4" value="4"><label for="star4">★</label>
+          <input type="radio" name="stars" id="star3" value="3"><label for="star3">★</label>
+          <input type="radio" name="stars" id="star2" value="2"><label for="star2">★</label>
+          <input type="radio" name="stars" id="star1" value="1"><label for="star1">★</label>
+        </div>
+
+        <label for="opinion">Vaše mišljenje:</label>
+        <textarea id="opinion" name="opinion" rows="5" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <div id="comments-section">
+        <h2>💬 komentari</h2>
+        <div id="comments"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Automatska rotacija slajdova
+    let slides = document.querySelectorAll('.slide');
+    let currentIndex = 0;
+
+    function showNextSlide() {
+      slides[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % slides.length;
+      slides[currentIndex].classList.add('active');
+    }
+
+    setInterval(showNextSlide, 4000); // Slajd se menja svakih 4 sekunde
+
+    // Rukovanje slanjem forme
+    document.getElementById('opinionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const book = document.getElementById('book').value;
+      const opinion = document.getElementById('opinion').value.trim();
+      const rating = document.querySelector('input[name="stars"]:checked');
+      const stars = rating ? rating.value : null;
+
+      // Provera da li su sva polja popunjena
+      if (!name || !book || !opinion || !stars) {
+        alert('Molim Vas popunite sva polja.');
+        return;
+      }
+
+      // Prikaz komentara
+      const commentBox = document.getElementById('comments');
+      const newComment = document.createElement('div');
+      newComment.className = 'comment';
+      newComment.innerHTML = `
+        <strong>${name}</strong> je ocenio/la <strong>${book}</strong> sa <span class="stars">${'★'.repeat(stars)}</span> <br>
+        <p>${opinion}</p>
+      `;
+      commentBox.prepend(newComment);
+
+      // Poruka zahvalnosti
+      alert(`Hvala Vam na komentaru , ${name}!\nKnjiga: ${book}\nOcena: ${stars} zvezdice\nKomentar: ${opinion}`);
+
+      // Reset forme
+      this.reset();
+    });
+  </script>
+</body>
+</html>

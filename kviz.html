@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/main.css" />
+    <title>Kviz</title>
+    <style>
+        body, h1, h2, button {
+            font-family: 'Poppins', sans-serif;
+        }
+            /* za nav*/
+        .t {
+            margin-bottom: 20px;
+        }
+            /* jer sam radila iz milion puta pa mi ova stranica ne matchuje druge i imalo je nekih problema sa navom i h1 pa sam samo manuelno ovde stavila pozadinu da bude ista */
+        body {
+            background: linear-gradient(315deg, #E7E8D1 0%, #A7BEAE 74%);
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="t">
+        <h1><i>Kviz znanja</i></h1>
+        <ul class="nav">
+            <!-- Navigacioni meni -->
+            <li><a href="index.html"><i class="fa fa-home" aria-hidden="true"></i></a></li>
+            <li><a href="kviz.html">Kviz</a></li>
+            <li><a href="kids.html">Kids</a></li>
+            <li><a href="trend.html">Trend</a></li>
+            <li><a href="lista.html">Moja lista</a></li>
+        </ul>
+    </div>
+    <div class="kutijica">
+        <div class="app">
+            <h1>Kviz znanja</h1>
+            <div class="quizz">
+                <h2 id="question">Ko je najjaci na svetu</h2>
+                <div id="answer-buttons">
+                    <button class="butn">Ide1</button>
+                    <button class="butn">Ide2</button>
+                    <button class="butn">Ide3</button>
+                    <button class="butn">Ide4</button>
+                </div>
+                <button id="next-butn">Sledece</button>
+            </div>
+        </div>
+    </div>
+    <script src="cetvrti.js"></script>
+</body>
+</html>

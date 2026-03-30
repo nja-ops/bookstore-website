@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Omogućava responsivnost na mobilnim uređajima -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <title>Glavna stranica</title> 
+</head>
+<body>
+<header>
+    <!-- Logo sa simbolima -->
+    <a href="index.html" class="logo">𐙚‧₊˚📜✩ ₊˚⊹♡</a>
+
+    <!-- nav  -->
+    <ul class="lav">
+        <li><a href="index.html"><i class="fa fa-home" aria-hidden="true"></i></a></li>
+        <li><a href="kviz.html">Kviz</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="trend.html">Trend</a></li>
+        <li><a href="lista.html">Moja lista</a></li>
+    </ul>
+
+    <!-- Polje za pretragu -->
+    <div class="search">
+        <input type="text" id="searchInput" placeholder="Search">
+        <button id="searchBtn"><i class="fa fa-search" aria-hidden="true"></i></button>
+    </div>
+</header>
+
+<!-- Glavni deo sa carouselom i opisima -->
+<div class="banner">
+
+    <!-- Prikaz sadržaja za izabranu knjigu -->
+    <div class="content active">
+        <h4>
+            <span class="godina">Godina izdanja </span>
+            <span class="naslov">Naslov</span>
+            <span class="autor"><i>Autor</i></span>  
+        </h4>
+
+        <p><i>"Čovjek koji ne čita dobre knjige nije nimalo bolji od čovjeka koji uopšte ne čita." - Mark Twain</i></p>
+
+        <!-- dugme prepricano i za staljanje u listu-->
+        <div class="button">
+            <a href="#" class="prepricano"><i class="fa fa-play" aria-hidden="true"></i> Prepricano </a>
+            <a href="#" class="dugmeCuvanje"><i class="fa fa-plus" aria-hidden="true"></i> Moja lista </a>
+        </div>
+    </div>
+ <!-- Carousel sa knjigama -->
+    <div class="carousel-box">
+        <div class="carousel">
+ <!-- Svaka stavka je jedna knjiga sa podacima -->
+            <div class="carousel-item"
+                onclick="changeBg('karamazovi1', this);"
+                data-naslov="Braca Karamazovi"
+                data-autor="Fjodor Mihajlovic Dostojevski"
+                data-godina="1880"
+                data-opis="~Čovječe, ne gordi se nad životinjama: one su bezgrješne, a ti, sa svojom veličinom, prljaš zemlju svojom pojavom na njoj i za sobom ostavljaš svoj prljavi trag-avaj, skoro svaki od nas!~">
+                <img src="../images/knjige/Karamazovi.jpg">
+            </div>
+
+            <div class="carousel-item"
+                onclick="changeBg('zivotinjska_farma', this);"
+                data-naslov="Zivotinjska farma"
+                data-autor="Dzordz Orvel"
+                data-godina="1945"
+                data-opis="~Sve životinje su jednake, ali su neke jednakije od drugih.~">
+                <img src="../images/knjige/farma.jpg">
+            </div>
+
+            <div class="carousel-item"
+                onclick="changeBg('princc', this);"
+                data-naslov="Mali princ"
+                data-autor="Antoan de Sent Egziperi"
+                data-godina="1943"
+                data-opis="~Svi ljudi imaju svoje zvezde...">
+                <img src="../images/knjige/princNovi.jpg">
+            </div>
+
+            <div class="carousel-item"
+                onclick="changeBg('sanjar12', this);"
+                data-naslov="Sanjar"
+                data-autor="Ijan Makjuan"
+                data-godina="2006"
+                data-opis="~Ljudi su mislili da je težak zato što je bio toliko ćutljiv...~">
+                <img src="../images/knjige/sanjar.jpg">
+            </div>
+
+            <div class="carousel-item"
+                onclick="changeBg('koreni3', this);"
+                data-naslov="Koreni"
+                data-autor="Dobrica Cosic"
+                data-godina="1954"
+                data-opis="~Opletoše oko mene svakojake priče...~">
+                <img src="../images/knjige/koreni.jpg">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- laguna link -->
+    <a href="https://laguna.rs/s_laguna_knjige_spisak_naslova.html" target="_blank" class="play">
+        <i class="fa-solid fa-bag-shopping"></i> Online prodavnica   
+    </a>
+
+    <!-- fejs -->
+    <ul class="mreze">
+        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="#"><i class="fab fa-youtube"></i></a></li>
+        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+    </ul>
+</div>
+<script src="script.js"></script>
+
+<!-- jQuery biblioteka -->
+<script src="https://code.jquery.com/jquery-3.7.1.js"
+    integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+<!-- Materialize JS za carousel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+<!-- Inicijalizacija carousela -->
+<script>
+    $(document).ready(function(){
+        $('.carousel').carousel();
+    });
+</script>
+
+</body>
+</html>
